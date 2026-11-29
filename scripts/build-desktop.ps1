@@ -4,6 +4,7 @@
 
     [switch]$Prepare,
 
+    # Retained for callers of earlier bases. Upstream now pins Qt 6 for every build.
     [switch]$Qt6,
 
     [switch]$ForceConfigure,
@@ -124,7 +125,6 @@ $cmdLines = @(
 
 if ($Prepare) {
     $prepareArgs = @("silent")
-    if ($Qt6) { $prepareArgs += "qt6" }
     $prepareArgs += $PrepareStage
     $cmdLines += "call build\prepare\win.bat $($prepareArgs -join ' ')"
     # exit, not exit /b: the batch is the top level of cmd /c, and with /b the
@@ -149,7 +149,6 @@ if ($MsvcLink) {
     $configureArgs += "-DCMAKE_LINKER_TYPE=LLD"
     $configureArgs += "-DCMAKE_LINKER=$lldLink"
 }
-if ($Qt6) { $configureArgs += "qt6" }
 if ($ForceConfigure) { $configureArgs += "force" }
 $configureArgs += @(
     "-DTDESKTOP_API_ID=%NOVA_TELEGRAM_API_ID%",
