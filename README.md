@@ -132,13 +132,12 @@ Android. Скопированная папка на другом устройс�
 котором собран выпуск, и ничего из апстрима не теряют, поэтому разница открывается
 одной ссылкой и читается построчно:
 
-- **Windows:** [сравнение с Telegram Desktop `v7.3.3`](https://github.com/telegramdesktop/tdesktop/compare/v7.3.3...confeden:novagram-desktop:novagram/v7.0.7)
-- **Android:** [сравнение с Telegram Android `13.1.1`](https://github.com/DrKLO/Telegram/compare/3de37c8c...confeden:novagram-android:master)
+- **Windows:** [сравнение с Telegram Desktop `v7.4.7`](https://github.com/telegramdesktop/tdesktop/compare/v7.4.7...confeden:novagram-desktop:novagram/v7.0.7)
+- **Android:** [сравнение с Telegram Android `13.3.1`](https://github.com/DrKLO/Telegram/compare/5fc363df8...confeden:novagram-android:master)
 
-Обе ссылки показывают текущее состояние — ровно тот код, из которого собран последний
-выпуск: 207 изменённых файлов на ПК и 180 на Android, ни одного коммита апстрима позади.
-Имя ветки на ПК осталось историческим, база у неё всё равно `v7.3.3`, и это видно в
-самом сравнении.
+Обе ссылки показывают текущие ветки форка. В этом дереве 221 изменённый файл на ПК
+и 186 на Android, обе ветки включают указанные коммиты апстрима. Имя ветки на ПК
+осталось историческим.
 
 **Чего эта проверка не даёт.** Она показывает исходный код, но не доказывает, что
 файл в Releases собран именно из него. Воспроизводимой сборки у форка нет — собрать и
