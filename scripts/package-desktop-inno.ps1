@@ -73,9 +73,16 @@ if ($signingEnabled) {
     )
     $signed = $false
     foreach ($tsa in $timestampUrls) {
-        & $signtool sign /fd SHA256 /tr $tsa /td SHA256 `
-            /f $env:NOVAGRAM_PFX /p $env:NOVAGRAM_PFX_PASSWORD $setup.FullName
-        if ($LASTEXITCODE -eq 0) { $signed = $true; break }
+        $previousErrorAction = $ErrorActionPreference
+        try {
+            $ErrorActionPreference = "Continue"
+            & $signtool sign /fd SHA256 /tr $tsa /td SHA256 `
+                /f $env:NOVAGRAM_PFX /p $env:NOVAGRAM_PFX_PASSWORD $setup.FullName
+            $signExitCode = $LASTEXITCODE
+        } finally {
+            $ErrorActionPreference = $previousErrorAction
+        }
+        if ($signExitCode -eq 0) { $signed = $true; break }
         Write-Host "Timestamping through $tsa failed, trying the next one."
     }
     if (!$signed) {
