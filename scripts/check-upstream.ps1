@@ -211,10 +211,10 @@ $refreshDesktop = $Force -or (($now - $desktopLastCheck).TotalHours -ge $MaxAgeH
 $refreshAndroid = $Force -or (($now - $androidLastCheck).TotalHours -ge $MaxAgeHours)
 
 if ($Project -in @("All", "Desktop") -and $refreshDesktop) {
-    Invoke-Git -Repository $desktopRoot -Arguments @("fetch", "upstream", "--prune", "--tags") | Out-Null
+    Invoke-Git -Repository $desktopRoot -Arguments @("fetch", "--no-recurse-submodules", "upstream", "--prune", "--tags") | Out-Null
 }
 if ($Project -in @("All", "Android") -and $refreshAndroid) {
-    Invoke-Git -Repository $androidRoot -Arguments @("fetch", "upstream", "--prune") | Out-Null
+    Invoke-Git -Repository $androidRoot -Arguments @("fetch", "--no-recurse-submodules", "upstream", "--prune") | Out-Null
 }
 
 $result = [ordered]@{}
